@@ -1,26 +1,27 @@
-# Ucraino — Corso interattivo
+# Ucraino — Corso interattivo V3
 
-Versione 2 del prototipo mobile.
+Versione corposa del prototipo mobile.
 
-## Funzioni incluse
+## Contenuto
 
-- Home mobile con unità e lezioni
-- XP e progressi salvati sul dispositivo
-- Prima lezione completa sull'alfabeto
-- Esercizi con spiegazione dell'errore
-- Sintesi vocale ucraina quando disponibile
-- Installazione come PWA
-- Cache offline
-- Contenuti separati in file JSON
+- 3 unità complete
+- 12 lezioni giocabili
+- sblocco progressivo
+- mantenimento dei progressi V2
+- XP e serie giornaliera
+- registro degli errori
+- ripasso mirato
+- quiz a scelta multipla
+- costruzione di parole e frasi
+- risposte scritte
+- dialoghi
+- sintesi vocale ucraina
+- quattro Petalyky realizzati interamente in HTML/CSS
+- cache offline e dati interni di sicurezza
 
-## Aggiornamento su GitHub
+## Aggiornamento
 
 Caricare nella radice del repository tutti i file e le cartelle contenuti
-in questo pacchetto, sostituendo le versioni precedenti.
+nel pacchetto, sostituendo le versioni precedenti.
 
-
-## Correzione 2.1
-
-- Avvio protetto anche se GitHub serve temporaneamente JSON vecchi o mancanti.
-- Controllo di compatibilità dei dati.
-- Cache aggiornata alla versione 4.
+Dopo il commit, aprire prima il sito in Safari e aggiornarlo due volte.
