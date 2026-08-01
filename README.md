@@ -1,20 +1,19 @@
 # Ucraino — Corso interattivo
 
-Scheletro iniziale di una Progressive Web App mobile per imparare la lingua
-ucraina attraverso spiegazioni, esercizi e meccaniche di gioco.
+Versione 2 del prototipo mobile.
 
-## File principali
+## Funzioni incluse
 
-- `index.html`: struttura dell'interfaccia
-- `styles.css`: grafica mobile
-- `app.js`: motore iniziale
-- `manifest.webmanifest`: installazione come web app
-- `service-worker.js`: cache e funzionamento offline
-- `data/`: corso e lezioni in formato JSON
-- `audio/`: registrazioni e pronuncia
-- `images/`: immagini delle lezioni
-- `icons/`: icone dell'app
+- Home mobile con unità e lezioni
+- XP e progressi salvati sul dispositivo
+- Prima lezione completa sull'alfabeto
+- Esercizi con spiegazione dell'errore
+- Sintesi vocale ucraina quando disponibile
+- Installazione come PWA
+- Cache offline
+- Contenuti separati in file JSON
 
-## Stato
+## Aggiornamento su GitHub
 
-Struttura iniziale pronta. I contenuti didattici saranno aggiunti in seguito.
+Caricare nella radice del repository tutti i file e le cartelle contenuti
+in questo pacchetto, sostituendo le versioni precedenti.

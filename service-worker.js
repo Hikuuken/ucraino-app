@@ -1,4 +1,4 @@
-const CACHE_NAME = "ucraino-app-v2";
+const CACHE_NAME = "ucraino-app-v3";
 
 const APP_FILES = [
   "./",
@@ -16,7 +16,6 @@ self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_FILES))
   );
-
   self.skipWaiting();
 });
 
@@ -30,7 +29,6 @@ self.addEventListener("activate", (event) => {
       )
     )
   );
-
   self.clients.claim();
 });
 
@@ -47,20 +45,15 @@ self.addEventListener("fetch", (event) => {
       .then((response) => {
         if (response.ok) {
           const copy = response.clone();
-
           caches.open(CACHE_NAME).then((cache) => {
             cache.put(event.request, copy);
           });
         }
-
         return response;
       })
       .catch(async () => {
         const cachedResponse = await caches.match(event.request);
-
-        if (cachedResponse) {
-          return cachedResponse;
-        }
+        if (cachedResponse) return cachedResponse;
 
         if (event.request.mode === "navigate") {
           return caches.match("./index.html");
