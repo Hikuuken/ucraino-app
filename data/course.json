@@ -1,0 +1,30 @@
+{
+  "id": "ukrainian-a1",
+  "title": "Ucraino dalle fondamenta",
+  "subtitle": "Capire, usare, ricordare",
+  "language": "uk",
+  "interfaceLanguage": "it",
+  "version": 2,
+  "units": [
+    {
+      "id": "unit-01",
+      "number": 1,
+      "title": "Decifrare il cirillico",
+      "description": "Leggi le prime lettere senza affidarti alla memoria cieca.",
+      "locked": false,
+      "lessons": [
+        "alphabet-01",
+        "alphabet-02",
+        "alphabet-03"
+      ]
+    },
+    {
+      "id": "unit-02",
+      "number": 2,
+      "title": "Salutare e presentarsi",
+      "description": "Prime frasi, identità e incontri reali.",
+      "locked": true,
+      "lessons": []
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-const CACHE_NAME = "ucraino-app-v3";
+const CACHE_NAME = "ucraino-app-v4";
 
 const APP_FILES = [
   "./",

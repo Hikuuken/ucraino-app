@@ -2,6 +2,10 @@ const appElement = document.querySelector("#app");
 
 const STORAGE_KEY = "ucraino-progress-v2";
 
+const EMBEDDED_COURSE = {"id":"ukrainian-a1","title":"Ucraino dalle fondamenta","subtitle":"Capire, usare, ricordare","language":"uk","interfaceLanguage":"it","version":2,"units":[{"id":"unit-01","number":1,"title":"Decifrare il cirillico","description":"Leggi le prime lettere senza affidarti alla memoria cieca.","locked":false,"lessons":["alphabet-01","alphabet-02","alphabet-03"]},{"id":"unit-02","number":2,"title":"Salutare e presentarsi","description":"Prime frasi, identità e incontri reali.","locked":true,"lessons":[]}]};
+
+const EMBEDDED_LESSONS = {"lessons":[{"id":"alphabet-01","unitId":"unit-01","order":1,"title":"Le lettere che già conosci","subtitle":"A, K, M, O e T","icon":"А","xp":20,"available":true,"steps":[{"type":"intro","kicker":"Lezione 1","title":"Non partire da zero","text":"L'alfabeto ucraino è cirillico, ma alcune lettere si leggono quasi esattamente come in italiano. Oggi ne prendiamo cinque: А, К, М, О e Т.","exampleTitle":"Obiettivo","exampleText":"Riconoscerle subito dentro parole vere."},{"type":"letter","kicker":"Lettera familiare","title":"А si legge A","letter":"А","text":"Qui non c'è nessuna trappola: la forma e il suono sono familiari.","exampleTitle":"мама","exampleText":"mama — mamma","speak":"мама"},{"type":"quiz","kicker":"Controllo rapido","question":"Quale suono rappresenta la lettera ucraina А?","options":["A","R","V"],"correctIndex":0,"explanation":"А corrisponde al nostro suono A."},{"type":"letter","kicker":"Blocco familiare","title":"К, М, О e Т","letter":"КОМТ","text":"Anche queste mantengono un valore molto intuitivo: K, M, O e T. È il primo terreno sicuro da cui partire.","exampleTitle":"томат","exampleText":"tomat — pomodoro","speak":"томат"},{"type":"quiz","kicker":"Leggi, non indovinare","question":"Come leggeresti la parola «томат»?","options":["tomat","romar","vomat"],"correctIndex":0,"explanation":"Т = T, О = O, М = M, А = A. Quindi: tomat."},{"type":"quiz","kicker":"Ultimo colpo","question":"Quale parola contiene soltanto lettere già affrontate?","options":["мама","вода","їжа"],"correctIndex":0,"explanation":"мама usa soltanto М e А. Le altre contengono lettere che vedremo più avanti."},{"type":"summary","kicker":"Debrief","title":"Cinque lettere conquistate","text":"Ora sai leggere А, К, М, О e Т. Non le hai memorizzate come simboli isolati: le hai usate dentro parole.","items":["А = A","К = K","М = M","О = O","Т = T"]}]},{"id":"alphabet-02","unitId":"unit-01","order":2,"title":"Le prime lettere-trappola","subtitle":"В, Н, Р e С","icon":"В","xp":25,"available":false,"steps":[]},{"id":"alphabet-03","unitId":"unit-01","order":3,"title":"Leggere la prima insegna","subtitle":"Combinare ciò che sai","icon":"Ї","xp":25,"available":false,"steps":[]}]};
+
 const defaultProgress = {
   xp: 0,
   streak: 0,
@@ -42,18 +46,35 @@ async function loadData() {
     ]);
 
     if (!courseResponse.ok || !lessonsResponse.ok) {
-      throw new Error("Impossibile caricare i dati del corso.");
+      throw new Error("File dati non disponibili.");
     }
 
-    state.course = await courseResponse.json();
+    const courseData = await courseResponse.json();
     const lessonsData = await lessonsResponse.json();
-    state.lessons = lessonsData.lessons;
 
-    renderHome();
+    const courseIsCompatible =
+      Array.isArray(courseData.units) &&
+      courseData.units.every((unit) => Array.isArray(unit.lessons));
+
+    const lessonsAreCompatible = Array.isArray(lessonsData.lessons);
+
+    if (!courseIsCompatible || !lessonsAreCompatible) {
+      throw new Error("File dati appartenenti a una versione precedente.");
+    }
+
+    state.course = courseData;
+    state.lessons = lessonsData.lessons;
   } catch (error) {
-    console.error(error);
-    renderError(error.message);
+    console.warn(
+      "Caricamento dei JSON fallito. Uso dei dati interni di sicurezza:",
+      error
+    );
+
+    state.course = EMBEDDED_COURSE;
+    state.lessons = EMBEDDED_LESSONS.lessons;
   }
+
+  renderHome();
 }
 
 function renderHome() {
